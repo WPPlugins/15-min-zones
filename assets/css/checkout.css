@@ -1,0 +1,306 @@
+/**
+ * Cobertura Local — mapa compacto en checkout
+ * Direction: «Reparto nocturno» (mismas variables que checker)
+ */
+
+.cl-checkout {
+	--cl-ink: #0a1219;
+	--cl-slate: #15202b;
+	--cl-mist: #d5dee8;
+	--cl-fog: #9aabbc;
+	--cl-beacon: #f0b429;
+	--cl-beacon-deep: #c48a12;
+	--cl-deny: #6b7c8f;
+	--cl-line: rgba(213, 222, 232, 0.14);
+	--cl-glass: rgba(10, 18, 25, 0.78);
+	--cl-font-display: "Overpass", system-ui, sans-serif;
+	--cl-font-ui: "Overpass", system-ui, sans-serif;
+	--cl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+	margin: 1.5rem 0 1.25rem;
+	padding: 0;
+	color: var(--cl-mist);
+	font-family: var(--cl-font-ui);
+	font-size: 0.95rem;
+	line-height: 1.4;
+}
+
+.cl-checkout *,
+.cl-checkout *::before,
+.cl-checkout *::after {
+	box-sizing: border-box;
+}
+
+.cl-checkout__head {
+	margin: 0 0 0.65rem;
+}
+
+.cl-checkout__title {
+	margin: 0 0 0.25rem;
+	font-family: var(--cl-font-display);
+	font-weight: 700;
+	font-size: 1.15rem;
+	letter-spacing: -0.02em;
+	color: #0a1219;
+}
+
+.cl-checkout__hint {
+	margin: 0;
+	max-width: 48ch;
+	font-size: 0.875rem;
+	color: #5a6b7c;
+}
+
+.cl-checkout__stage {
+	position: relative;
+	height: 260px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: var(--cl-ink);
+	box-shadow: 0 0 0 1px rgba(10, 18, 25, 0.12);
+}
+
+.cl-checkout__map {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background: var(--cl-slate);
+}
+
+.cl-checkout__map .leaflet-container {
+	width: 100%;
+	height: 100%;
+	background: var(--cl-slate);
+	font: inherit;
+}
+
+.cl-checkout__map .leaflet-control-attribution {
+	background: rgba(10, 18, 25, 0.55) !important;
+	color: var(--cl-fog) !important;
+	font-size: 9px !important;
+	padding: 1px 5px !important;
+}
+
+.cl-checkout__map .leaflet-control-attribution a {
+	color: var(--cl-mist) !important;
+}
+
+.cl-checkout__map .leaflet-control-zoom a {
+	background: var(--cl-glass) !important;
+	color: var(--cl-mist) !important;
+	border: 1px solid var(--cl-line) !important;
+	width: 28px !important;
+	height: 28px !important;
+	line-height: 28px !important;
+	font-size: 14px !important;
+}
+
+.cl-checkout__legend {
+	position: absolute;
+	z-index: 2;
+	top: 0.65rem;
+	right: 0.65rem;
+	max-width: 11.5rem;
+	padding: 0.5rem 0.65rem;
+	background: var(--cl-glass);
+	border: 1px solid var(--cl-line);
+	border-radius: 2px;
+	backdrop-filter: blur(8px);
+	pointer-events: none;
+}
+
+.cl-checkout__legend-title {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-family: var(--cl-font-display);
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--cl-fog);
+}
+
+.cl-checkout__legend-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cl-checkout__legend-item {
+	display: grid;
+	grid-template-columns: 0.55rem 1fr auto;
+	gap: 0.4rem;
+	align-items: center;
+	margin: 0.2rem 0;
+	font-size: 0.72rem;
+	color: var(--cl-mist);
+}
+
+.cl-checkout__swatch {
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 1px;
+	box-shadow: 0 0 0 1px rgba(10, 18, 25, 0.35);
+}
+
+.cl-checkout__legend-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cl-checkout__legend-price {
+	font-variant-numeric: tabular-nums;
+	color: var(--cl-beacon);
+	font-weight: 600;
+}
+
+.cl-checkout__status {
+	margin: 0.65rem 0 0;
+	padding: 0.55rem 0.75rem;
+	font-family: var(--cl-font-ui);
+	font-size: 0.9rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: #3d4f60;
+	background: #f0f3f6;
+	border-left: 3px solid #9aabbc;
+	border-radius: 0 2px 2px 0;
+	transition: background 0.35s var(--cl-ease), color 0.35s var(--cl-ease), border-color 0.35s var(--cl-ease);
+}
+
+.cl-checkout__status.is-busy {
+	color: #5a6b7c;
+	border-left-color: var(--cl-beacon);
+}
+
+.cl-checkout__status.is-yes {
+	color: #1a2a1f;
+	background: rgba(240, 180, 41, 0.16);
+	border-left-color: var(--cl-beacon);
+}
+
+.cl-checkout__status.is-no {
+	color: #3d4a58;
+	background: #e8ecef;
+	border-left-color: var(--cl-deny);
+}
+
+.cl-checkout-tooltip {
+	background: rgba(10, 18, 25, 0.92) !important;
+	border: 1px solid rgba(213, 222, 232, 0.18) !important;
+	color: #d5dee8 !important;
+	border-radius: 2px !important;
+	box-shadow: none !important;
+	font-family: "Overpass", system-ui, sans-serif !important;
+	font-size: 11px !important;
+	padding: 3px 7px !important;
+}
+
+.cl-checkout-tooltip::before {
+	border-top-color: rgba(10, 18, 25, 0.92) !important;
+}
+
+/* Pin (mismo lenguaje que checker) */
+.cl-checkout-pin {
+	width: 22px;
+	height: 22px;
+	margin-left: -11px;
+	margin-top: -22px;
+	position: relative;
+}
+
+.cl-checkout-pin__dot {
+	position: absolute;
+	left: 50%;
+	bottom: 0;
+	width: 14px;
+	height: 14px;
+	margin-left: -7px;
+	border-radius: 50% 50% 50% 0;
+	transform: rotate(-45deg) scale(0.2);
+	background: var(--cl-beacon, #f0b429);
+	box-shadow: 0 0 0 2px rgba(10, 18, 25, 0.85);
+	animation: cl-co-pin-drop 0.5s var(--cl-ease, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+}
+
+.cl-checkout-pin.is-no .cl-checkout-pin__dot {
+	background: var(--cl-deny, #6b7c8f);
+}
+
+.cl-checkout-pin__pulse {
+	position: absolute;
+	left: 50%;
+	bottom: -4px;
+	width: 18px;
+	height: 6px;
+	margin-left: -9px;
+	border-radius: 50%;
+	background: rgba(240, 180, 41, 0.35);
+	animation: cl-co-pin-pulse 0.5s var(--cl-ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.12s both;
+}
+
+.cl-checkout-pin.is-no .cl-checkout-pin__pulse {
+	background: rgba(107, 124, 143, 0.35);
+}
+
+@keyframes cl-co-pin-drop {
+	0% {
+		transform: rotate(-45deg) translateY(-24px) scale(0.2);
+		opacity: 0;
+	}
+	60% {
+		opacity: 1;
+	}
+	100% {
+		transform: rotate(-45deg) translateY(0) scale(1);
+		opacity: 1;
+	}
+}
+
+@keyframes cl-co-pin-pulse {
+	from {
+		transform: scaleX(0.4);
+		opacity: 0;
+	}
+	to {
+		transform: scaleX(1);
+		opacity: 1;
+	}
+}
+
+@media (max-width: 600px) {
+	.cl-checkout__stage {
+		height: 220px;
+	}
+
+	.cl-checkout__legend {
+		max-width: 9.5rem;
+		top: 0.45rem;
+		right: 0.45rem;
+		padding: 0.4rem 0.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cl-checkout__status,
+	.cl-checkout-pin__dot,
+	.cl-checkout-pin__pulse {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.cl-checkout-pin__dot {
+		transform: rotate(-45deg) scale(1);
+		opacity: 1;
+	}
+}
+
+/* Título con el color de texto del tema (claro u oscuro), nunca el gris del mapa */
+.cl-checkout__head {
+	color: var(--wp--preset--color--contrast, #0a1219);
+}
+
+.cl-checkout__head .cl-checkout__title {
+	color: inherit;
+}
